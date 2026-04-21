@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1f1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Yasmin at 20</title>
+  <meta name="description" content="A birthday story for Yasmin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="./birthday.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <div id="grain-overlay" aria-hidden="true"></div>
+
+  <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="lock-card">
+      <p class="lock-label">Private</p>
+      <h1 id="gateTitle">A Birthday Story</h1>
+      <p class="lock-copy">Enter the secret word to continue.</p>
+      <label class="sr-only" for="passwordInput">Secret word</label>
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="enter the secret word"
+        autocomplete="off"
+        aria-describedby="hintText errorMsg"
+      >
+      <p class="error-msg" id="errorMsg" role="alert" aria-live="polite"></p>
+      <p class="hint" id="hintText">Hint: your name, lowercase.</p>
+      <button type="button" id="unlockBtn">Unlock</button>
+    </div>
+  </div>
+
+  <div id="page-reveal" aria-hidden="true"></div>
+
+  <audio id="bg-music" loop preload="none">
+    <!-- REPLACE: add  <source src="audio/your-song.mp3" type="audio/mpeg">  when ready -->
+  </audio>
+
+  <nav id="music-toggle" aria-label="Music toggle">
+    <button type="button" id="musicButton" aria-pressed="false" aria-label="Toggle background music">
+      <span class="icon icon-off" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M4 14h4l5 4V6L8 10H4zM16.5 8.5l4 7M20.5 8.5l-4 7"></path>
+        </svg>
+      </span>
+      <span class="icon icon-on" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M4 14h4l5 4V6L8 10H4zM17 9.5a4 4 0 010 5M19.8 7a8 8 0 010 10"></path>
+        </svg>
+      </span>
+    </button>
+  </nav>
+
+  <div id="tsparticles" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <section id="scene-hero" class="scene">
+      <div class="scene-inner hero-inner">
+        <div class="countdown-card reveal-block">
+          <p class="countdown-heading" id="countdownHeading">You're turning 20 in</p>
+          <div class="countdown-grid" id="countdownTimer" aria-live="polite">
+            <div><span id="days">00</span><small>Days</small></div>
+            <div><span id="hours">00</span><small>Hours</small></div>
+            <div><span id="minutes">00</span><small>Minutes</small></div>
+            <div><span id="seconds">00</span><small>Seconds</small></div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1 class="hero-title" id="heroTyped" aria-label="Happy Birthday, Yasmin">
+            <span class="hero-line-one" id="heroLineOne"></span>
+            <span class="hero-line-two" id="heroLineTwo"></span>
+          </h1>
+          <div class="hero-line" aria-hidden="true"></div>
+          <p class="hero-date" id="heroDate">22 · 04 · 2006</p>
+        </div>
+
+        <button type="button" id="scrollCue" class="scroll-cue" aria-label="Scroll to continue">
+          <span></span>
+        </button>
+      </div>
+    </section>
+
+
+
+    <section id="scene-gallery" class="scene">
+      <div class="scene-inner">
+        <div class="section-head reveal-block">
+          <p class="section-kicker">Gallery</p>
+          <h2>Little frames from the years</h2>
+        </div>
+        <div class="gallery-shell">
+          <div class="gallery-scroll-track" id="galleryGrid">
+            <!-- REPLACE: gallery photos -->
+          </div>
+          <div class="gallery-scroll-bar" aria-hidden="true">
+            <div class="gallery-scroll-thumb" id="galleryScrollThumb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-video" class="scene scene-rose">
+      <div class="scene-inner narrow">
+        <div class="section-head reveal-block">
+          <p class="section-kicker">Video Memory</p>
+          <h2>A moment in motion</h2>
+        </div>
+        <div class="video-stack">
+          <article class="video-card reveal-block">
+            <div class="video-frame" id="vframe1">
+              <!-- REPLACE: swap src for your video file path -->
+              <video class="memory-video" preload="metadata" muted loop playsinline poster="#">
+                <source src="videos/snaptik_7585179660950965515_v3.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="video-toggle" aria-label="Play or pause video">Play</button>
+            </div>
+          </article>
+          <article class="video-card reveal-block">
+            <div class="video-frame" id="vframe2">
+              <!-- REPLACE: swap src for your video file path -->
+              <video class="memory-video" preload="metadata" muted loop playsinline poster="#">
+                <source src="videos/snaptik_7551808917827947784_v3.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="video-toggle" aria-label="Play or pause video">Play</button>
+            </div>
+          </article>
+          <article class="video-card reveal-block">
+            <div class="video-frame" id="vframe3">
+              <!-- REPLACE: swap src for your video file path -->
+              <video class="memory-video" preload="metadata" muted loop playsinline poster="#">
+                <source src="videos/snaptik_7583657749989428500_v3.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="video-toggle" aria-label="Play or pause video">Play</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-message" class="scene">
+      <div class="scene-inner narrow">
+        <div class="message-card reveal-block">
+          <div class="paper-texture" aria-hidden="true"></div>
+          <p class="message-open" id="messageOpen">Dear Yasmin,</p>
+          <!-- REPLACE: personal message body -->
+          <div class="message-body" id="messageBody">
+            <p>You have always had a way of making calm feel intentional. Even ordinary moments seem to soften around you.</p>
+            <p>There is something quietly memorable about the way you carry yourself, as if warmth and clarity arrive together.</p>
+            <p>I hope this year gives you more of what already suits you so well: peace, beauty, confidence, and days that feel golden in hindsight.</p>
+          </div>
+          <p class="message-close">With love</p>
+          <!-- REPLACE: signature name -->
+          <p class="message-signature">Luke</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-surprise" class="scene scene-light scene-center">
+      <div class="scene-inner narrow">
+        <div class="section-head reveal-block">
+          <p class="section-kicker">Interactive Surprise</p>
+          <h2>A little something for you</h2>
+        </div>
+        <div class="surprise-wrap reveal-block">
+          <button type="button" id="celebrateButton" class="celebrate-button">Tap to celebrate</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-outro" class="scene scene-light scene-center">
+      <!-- speedbike lane -->
+      <div class="bike-lane" aria-hidden="true">
+        <div class="bike" id="outroBike">
+          <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <!-- rear wheel -->
+            <circle cx="22" cy="44" r="14" stroke="currentColor" stroke-width="3"/>
+            <circle cx="22" cy="44" r="5"  fill="currentColor" opacity="0.5"/>
+            <!-- front wheel -->
+            <circle cx="98" cy="44" r="14" stroke="currentColor" stroke-width="3"/>
+            <circle cx="98" cy="44" r="5"  fill="currentColor" opacity="0.5"/>
+            <!-- frame -->
+            <polyline points="22,44 42,14 62,14 80,44" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="62" y1="14" x2="98" y2="44" stroke="currentColor" stroke-width="3"/>
+            <line x1="80" y1="44" x2="98" y2="44" stroke="currentColor" stroke-width="2.5"/>
+            <!-- fork -->
+            <line x1="80" y1="44" x2="88" y2="20" stroke="currentColor" stroke-width="2.5"/>
+            <line x1="88" y1="20" x2="98" y2="44" stroke="currentColor" stroke-width="2"/>
+            <!-- handlebar -->
+            <line x1="88" y1="20" x2="96" y2="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- seat -->
+            <line x1="52" y1="14" x2="66" y2="14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <!-- rider silhouette -->
+            <ellipse cx="60" cy="8" rx="6" ry="6" fill="currentColor" opacity="0.7"/>
+            <path d="M60 14 Q55 20 48 26 Q44 30 42 14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+            <!-- speed lines -->
+            <line x1="0"  y1="30" x2="14" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+            <line x1="0"  y1="36" x2="10" y2="36" stroke="currentColor" stroke-width="1"   stroke-linecap="round" opacity="0.3"/>
+            <line x1="0"  y1="24" x2="8"  y2="24" stroke="currentColor" stroke-width="1"   stroke-linecap="round" opacity="0.25"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="scene-inner narrow outro-inner">
+        <p class="outro-top" id="outroBirthday">Happy Birthday</p>
+        <h2 class="outro-name" id="outroName">Yasmin</h2>
+        <div class="outro-line" aria-hidden="true"></div>
+        <p class="outro-date" id="outroDate">22 · 04 · 2006</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>made with love from Luke ❤️</p>
+  </footer>
+
+  <div id="secret-overlay" aria-hidden="true" hidden>
+    <div class="secret-backdrop"></div>
+    <div class="secret-card" role="dialog" aria-modal="true" aria-labelledby="secretHeading">
+      <h2 id="secretHeading">Something I never said…</h2>
+      <div class="secret-line" aria-hidden="true"></div>
+      <!-- REPLACE: secret message body -->
+      <p class="secret-body">Some people leave a mark without trying. You did that a long time ago, and I do not think it ever really faded.</p>
+      <p class="secret-signature">Luke</p>
+    </div>
+  </div>
+
+  <div id="hold-indicator" aria-hidden="true" hidden>
+    <svg viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="26"></circle>
+    </svg>
+  </div>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1/dist/lenis.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/typeit@8.8.4/dist/index.umd.js"></script>
+  <script defer src="./birthday.js"></script>
+</body>
+</html>
